@@ -18,5 +18,10 @@ namespace zelda {
 
     private:
         RenderTexture2D _virtualTarget;
+        Texture2D _tilesheet;
+        Texture2D _walkSheet;
+        Texture2D _swordSheet;
+        Texture2D _entitiesSheet;
+        Texture2D _heartsSheet;
     };
 }

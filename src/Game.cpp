@@ -5,9 +5,19 @@ namespace zelda {
     Game::Game() {
         _virtualTarget = LoadRenderTexture(VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
         SetTextureFilter(_virtualTarget.texture, TEXTURE_FILTER_POINT);
+        _tilesheet = LoadTexture("assets/graphics/tilesheet.png");
+        _walkSheet = LoadTexture("assets/graphics/character_walk.png");
+        _swordSheet = LoadTexture("assets/graphics/character_swing_sword.png");
+        _entitiesSheet = LoadTexture("assets/graphics/entities.png");
+        _heartsSheet = LoadTexture("assets/graphics/hearts.png");
     }
 
     Game::~Game() {
+        UnloadTexture(_tilesheet);
+        UnloadTexture(_walkSheet);
+        UnloadTexture(_swordSheet);
+        UnloadTexture(_entitiesSheet);
+        UnloadTexture(_heartsSheet);
         UnloadRenderTexture(_virtualTarget);
     }
 
@@ -40,6 +50,7 @@ namespace zelda {
                        0.0f,
                        WHITE);
 
+        DrawTexture(_tilesheet, 0, 0, WHITE);
         EndDrawing();
     }
 }
