@@ -4,7 +4,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Path to your downloaded raylib web build
 set(RAYLIB_DIR "C:/Users/ian/raylib-5.5_webassembly")
-add_executable(zelda src/main.cpp)
+add_executable(zelda src/main.cpp
+        src/Game.cpp
+        src/Game.h
+        src/Constants.h)
 target_include_directories(zelda PRIVATE "${RAYLIB_DIR}/include" src)
 target_link_libraries(zelda PRIVATE "${RAYLIB_DIR}/lib/libraylib.a")
 if (EMSCRIPTEN)
@@ -18,7 +21,7 @@ if (EMSCRIPTEN)
             "-sALLOW_MEMORY_GROWTH=1"
             "-sASSERTIONS=1"
            # "--preload-file=${CMAKE_SOURCE_DIR}/assets@assets"
-           # "--shell-file=${RAYLIB_DIR}/shell.html"  # not shipped in raylib 5.5 web release; emscripten uses its default
+            "--shell-file=${CMAKE_SOURCE_DIR}/web/shell.html"
 
     )
 endif()

@@ -1,14 +1,18 @@
 #include "raylib.h"
+#include "Constants.h"
+#include "Game.h"
 
 int main() {
-    InitWindow(800, 450, "Zelda — hello world");
+    InitWindow(zelda::INITIAL_WINDOW_WIDTH, zelda::INITIAL_WINDOW_HEIGHT, "Legend of Zelda");
     SetTargetFPS(60);
-    while (!WindowShouldClose()) {
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
-        DrawText("It works!", 280, 200, 30, MAROON);
-        EndDrawing();
-    }
+    {
+        zelda::Game game;
+        while (!WindowShouldClose()) {
+            float delta = GetFrameTime();
+            game.update(delta);
+            game.draw();
+        }
+    } // game destructor runs here, before CloseWindow
     CloseWindow();
     return 0;
 }
