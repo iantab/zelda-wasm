@@ -10,6 +10,7 @@ namespace zelda {
         _swordSheet = LoadTexture("assets/graphics/character_swing_sword.png");
         _entitiesSheet = LoadTexture("assets/graphics/entities.png");
         _heartsSheet = LoadTexture("assets/graphics/hearts.png");
+        _room = std::make_unique<Room>(_tilesheet);
     }
 
     Game::~Game() {
@@ -28,6 +29,7 @@ namespace zelda {
     void Game::draw() {
         BeginTextureMode(_virtualTarget);
         ClearBackground({20, 22, 39, 255});
+        _room->draw();
         EndTextureMode();
 
         BeginDrawing();
@@ -49,8 +51,6 @@ namespace zelda {
                        {0, 0},
                        0.0f,
                        WHITE);
-
-        DrawTexture(_tilesheet, 0, 0, WHITE);
         EndDrawing();
     }
 }

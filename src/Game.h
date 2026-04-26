@@ -1,5 +1,7 @@
 #pragma once
 #include "raylib.h"
+#include "Room.h"
+#include <memory>
 
 namespace zelda {
     class Game {
@@ -23,5 +25,6 @@ namespace zelda {
         Texture2D _swordSheet;
         Texture2D _entitiesSheet;
         Texture2D _heartsSheet;
+        std::unique_ptr<Room> _room;
     };
 }

@@ -7,7 +7,10 @@ set(RAYLIB_DIR "C:/Users/ian/raylib-5.5_webassembly")
 add_executable(zelda src/main.cpp
         src/Game.cpp
         src/Game.h
-        src/Constants.h)
+        src/Constants.h
+        src/TileIds.h
+        src/Room.cpp
+        src/Room.h)
 target_include_directories(zelda PRIVATE "${RAYLIB_DIR}/include" src)
 target_link_libraries(zelda PRIVATE "${RAYLIB_DIR}/lib/libraylib.a")
 if (EMSCRIPTEN)
